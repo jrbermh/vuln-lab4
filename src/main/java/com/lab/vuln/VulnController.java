@@ -25,7 +25,7 @@ public class VulnController {
     @Autowired
     private JdbcTemplate jdbcTemplate;
 
-    // 1. SQL Injection (VULNERABLE)
+    
     @GetMapping("/user")
     public List<Map<String, Object>> getUser(HttpServletRequest request) {
         String username = request.getParameter("username");
@@ -33,7 +33,7 @@ public class VulnController {
         return jdbcTemplate.queryForList(sql);
     }
 
-    // 2. Cross-Site Scripting (VULNERABLE)
+    
     @GetMapping("/greet")
     public void greet(HttpServletRequest request, HttpServletResponse response) throws IOException {
         String name = request.getParameter("name");
@@ -42,7 +42,7 @@ public class VulnController {
         out.println("<html><body><h1>Hola, " + name + "</h1></body></html>");
     }
 
-    // 3. Server-Side Request Forgery (VULNERABLE)
+    
     @GetMapping("/fetch")
     public String fetchUrl(@RequestParam String url) throws IOException {
         URL targetUrl = new URL(url);
@@ -59,7 +59,7 @@ public class VulnController {
         }
     }
 
-    // Endpoint auxiliar para obtener un token CSRF válido en peticiones legítimas
+    
     @GetMapping("/csrf-token")
     public Map<String, String> getCsrfToken(CsrfToken token) {
         return Map.of(
@@ -69,7 +69,7 @@ public class VulnController {
         );
     }
 
-    // 4. Cross-Site Request Forgery (CORREGIDO: Protegido por Spring Security CSRF + SameSite=Strict)
+    
     @PostMapping("/change-password")
     public String changePassword(@RequestParam String username, @RequestParam String newPassword) {
         String sql = "UPDATE users SET password = ? WHERE username = ?";
@@ -77,7 +77,7 @@ public class VulnController {
         return rows > 0 ? "Contraseña actualizada" : "Usuario no encontrado";
     }
 
-    // 5. Path Traversal (CORREGIDO: Normalización de ruta y verificación estricta del directorio base)
+    
     @GetMapping("/file")
     public String readFile(@RequestParam String filename) throws IOException {
         if (filename == null || filename.isBlank()) {
@@ -98,7 +98,7 @@ public class VulnController {
         return Files.readString(resolvedPath);
     }
 
-    // 6. OS Command Injection (VULNERABLE)
+   
     @GetMapping("/ping")
     public String pingHost(@RequestParam String host) throws IOException {
         String os = System.getProperty("os.name").toLowerCase();
