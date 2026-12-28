@@ -12,8 +12,7 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
-            // CORREGIDO (CSRF): Protección CSRF habilitada con tokens exigidos en peticiones POST/PUT/DELETE
-            .csrf(csrf -> csrf
+           .csrf(csrf -> csrf
                 .csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())
             )
             .authorizeHttpRequests(auth -> auth.anyRequest().permitAll());
